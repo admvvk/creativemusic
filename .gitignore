@@ -1,0 +1,9 @@
+# Локальные инструкции агента
+AGENTS.md
+
+# Секреты и локальные данные
+.env
+.env.*
+!.env.example
+mariadb-data/
+*.log
