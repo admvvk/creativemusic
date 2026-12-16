@@ -1,0 +1,59 @@
+name: creativemusic
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    container_name: creativemusic-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: user2976_prod_creativemusic
+      DB_USER: user2976_agent
+      DB_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Warsaw
+    volumes:
+      - ./public_html:/var/www/html
+      - ./docker/apache/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
+      - ./docker/apache/00-servername.conf:/etc/apache2/conf-enabled/00-servername.conf:ro
+      - ./docker/php/zz-dev.ini:/usr/local/etc/php/conf.d/zz-dev.ini:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+      nginx_default:
+        aliases:
+          - creativemusic-web
+
+  db:
+    image: mariadb:10.0.38
+    container_name: creativemusic-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: user2976_prod_creativemusic
+      MYSQL_USER: user2976_agent
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      TZ: Europe/Warsaw
+    volumes:
+      - ./mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - default
+
+networks:
+  default:
+    name: creativemusic_default
+  nginx_default:
+    external: true
+    name: nginx_default
