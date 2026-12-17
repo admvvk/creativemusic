@@ -1,0 +1,15 @@
+{
+    "name": "admvvk/creativemusic",
+    "description": "CreativeMusic.fun — самописный движок для сайта с музыкой, сгенерированной ИИ",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "flightphp/core": "^3.0"
+    },
+    "config": {
+        "vendor-dir": "public_html/vendor",
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

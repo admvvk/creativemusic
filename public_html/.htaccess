@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteBase /
+
+# Запрет доступа к внутренним каталогам
+RewriteRule ^(app|config|vendor)(/|$) - [F,L]
+
+# Существующие файлы и каталоги отдаются напрямую
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Остальные запросы — во front controller
+RewriteRule ^ index.php [QSA,L]

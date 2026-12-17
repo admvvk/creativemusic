@@ -7,3 +7,13 @@ AGENTS.md
 !.env.example
 mariadb-data/
 *.log
+
+# Зависимости собираются локально и загружаются при деплое
+public_html/vendor/
+
+# Локальная конфигурация
+public_html/config/config.php
+
+# Медиафайлы не хранятся в Git
+public_html/media/*
+!public_html/media/.gitkeep
